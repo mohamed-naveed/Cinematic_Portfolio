@@ -1,0 +1,350 @@
+.hero {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background-color: #020202;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Background Ambient Video Glow */
+.ambientVideoContainer {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  filter: blur(55px) brightness(0.4) saturate(1.3);
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+.ambientVideo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Main Foreground Video */
+.mainVideoContainer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+}
+
+.mainVideo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Layered Vignette Overlays for readability and depth */
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  pointer-events: none;
+  background:
+    /* Soft left vignette to increase text contrast */
+    linear-gradient(to right, rgba(2, 2, 3, 0.75) 0%, rgba(2, 2, 3, 0.3) 40%, transparent 70%),
+    /* Vignette ring */
+    radial-gradient(circle at center, transparent 30%, rgba(2, 2, 3, 0.4) 70%, rgba(2, 2, 3, 0.9) 100%),
+    /* Bottom fade out merging with fold */
+    linear-gradient(to bottom, transparent 60%, rgba(2, 2, 3, 0.95) 100%);
+}
+
+/* Left-Aligned absolute content matching reference screenshot */
+.heroContent {
+  position: absolute;
+  left: 8%;
+  bottom: 18%;
+  z-index: 5;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 80%;
+  pointer-events: auto;
+}
+
+/* Gold/Orange tagline */
+.tagline {
+  font-family: 'Outfit', sans-serif;
+  font-size: clamp(0.72rem, 1.5vw, 0.85rem);
+  text-transform: uppercase;
+  letter-spacing: 0.35em;
+  margin-bottom: 1rem;
+  color: var(--primary-accent);
+  font-weight: 700;
+  text-shadow: 0 2px 10px rgba(249, 115, 22, 0.3);
+}
+
+/* Stacked name container */
+.nameContainer {
+  display: flex;
+  flex-direction: column;
+  line-height: 0.85;
+  margin-bottom: 1.5rem;
+}
+
+.firstName,
+.lastName {
+  font-family: 'Outfit', sans-serif;
+  font-size: clamp(3.2rem, 8vw, 6.2rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  color: #ffffff;
+  margin: 0;
+  text-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+}
+
+.lastName {
+  margin-top: 0.2rem;
+}
+
+/* Inline tag subtitle */
+.tagList {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  font-family: 'Outfit', sans-serif;
+  font-size: clamp(0.7rem, 1.5vw, 0.82rem);
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  color: rgba(255, 255, 255, 0.8);
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+}
+
+.bulletSeparator {
+  color: var(--primary-accent);
+  font-weight: 800;
+  opacity: 0.8;
+}
+
+/* Sound control bottom right */
+.controls {
+  position: absolute;
+  bottom: 2rem;
+  right: 2.5rem;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.glassButton {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: rgba(255, 255, 255, 0.7);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  outline: none;
+}
+
+.glassButton:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.35);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+/* Sound Hint Badge */
+.soundHint {
+  display: flex;
+  align-items: center;
+  background: rgba(249, 115, 22, 0.15);
+  border: 1px solid rgba(249, 115, 22, 0.35);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--primary-accent);
+  padding: 0.45rem 1rem;
+  border-radius: 20px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  pointer-events: none;
+  transition: all 0.4s ease;
+  box-shadow: 0 4px 15px rgba(249, 115, 22, 0.2);
+}
+
+.soundHint.hidden {
+  opacity: 0;
+  transform: translateX(10px);
+}
+
+.soundWaves {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2.5px;
+  height: 10px;
+  margin-right: 8px;
+}
+
+.waveBar {
+  width: 2px;
+  height: 3px;
+  background-color: var(--primary-accent);
+  border-radius: 0.5px;
+  animation: pulseWave 1.2s ease-in-out infinite;
+}
+
+.waveBar:nth-child(1) {
+  animation-delay: 0.1s;
+}
+
+.waveBar:nth-child(2) {
+  animation-delay: 0.3s;
+}
+
+.waveBar:nth-child(3) {
+  animation-delay: 0.5s;
+}
+
+.waveBar:nth-child(4) {
+  animation-delay: 0.2s;
+}
+
+@keyframes pulseWave {
+
+  0%,
+  100% {
+    height: 3px;
+  }
+
+  50% {
+    height: 10px;
+  }
+}
+
+/* Scroll indicator */
+.scrollIndicator {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.scrollIndicator:hover {
+  transform: translate(-50%, 4px);
+}
+
+.scrollText {
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  color: rgba(255, 255, 255, 0.45);
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.scrollIndicator:hover .scrollText {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.pulseLineContainer {
+  width: 1px;
+  height: 40px;
+  background: rgba(255, 255, 255, 0.15);
+  overflow: hidden;
+  position: relative;
+}
+
+.pulseLine {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to bottom, transparent, var(--primary-accent) 50%, transparent);
+  animation: scanLine 2s infinite cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes scanLine {
+  0% {
+    transform: translateY(-100%);
+  }
+
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+/* Responsiveness adjustments */
+@media (max-width: 768px) {
+  .heroContent {
+    left: 6%;
+    bottom: 15%;
+    max-width: 90%;
+  }
+
+  .firstName,
+  .lastName {
+    font-size: clamp(2.8rem, 9vw, 4.2rem);
+  }
+
+  .tagList {
+    gap: 0.4rem;
+  }
+
+  .controls {
+    bottom: 2rem;
+    right: 1.5rem;
+  }
+
+  .soundHint {
+    display: none;
+    /* Keep clean on mobile view */
+  }
+
+  .scrollIndicator {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .heroContent {
+    bottom: 12%;
+  }
+  
+  .firstName,
+  .lastName {
+    font-size: clamp(2.2rem, 12vw, 3rem);
+  }
+  
+  .tagline {
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+  }
+  
+  .tagList {
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+  }
+}

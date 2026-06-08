@@ -1,0 +1,9 @@
+.canvasContainer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 4; /* Above the video overlay, below the content */
+  pointer-events: none; /* Let clicks pass through */
+}
